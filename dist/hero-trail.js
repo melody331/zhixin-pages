@@ -2,7 +2,7 @@ function setupHeroTrail(surface, photoSources) {
   const layer = surface.querySelector('.hero-trail');
   const art = surface.querySelector('.hero-art');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const photoMode = window.matchMedia('(width: 1920px)');
+  const photoMode = window.matchMedia('(width > 1440px)');
   const star = new Image();
   star.alt = '';
   star.decoding = 'async';
