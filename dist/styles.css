@@ -40,7 +40,7 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 .hero-surface { position: relative; isolation: isolate; }
 .hero-scene { position: relative; }
 .hero-motion { --hero-overlap: 100svh; }
-.hero-motion .hero-surface { z-index: 2; height: calc(var(--hero-height, 100svh) + var(--hero-overlap)); pointer-events: none; }
+.hero-motion .hero-surface { z-index: 2; height: calc(var(--hero-height, 100svh) + 100svh); pointer-events: none; }
 .hero-motion .hero-scene { position: sticky; top: 0; height: var(--hero-height, 100svh); overflow: clip; }
 .hero-motion .hero-scene:not([inert]) { pointer-events: auto; }
 .hero-scene-paper, .hero-whiteout { display: none; pointer-events: none; }
@@ -48,6 +48,7 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 .hero-motion .hero-whiteout { display: block; position: absolute; z-index: 4; inset: 0; opacity: 0; background: #faf9f7; }
 .hero-trail { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
 .hero-trail img { position: absolute; opacity: 0; }
+.hero-trail img[data-photo] { border-radius: 10px; }
 .hero { padding-top: 86px; }
 .hero-art { position: relative; top: -20px; aspect-ratio: 1184 / 360; }
 .hero-word { position: absolute; inset: 0; }
@@ -94,9 +95,14 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   .hero.content {
     width: min(1568px, calc(100% - 2 * var(--gutter)));
     max-width: none;
-    padding-top: clamp(144px, 17svh, 184px);
+    padding-top: calc(clamp(144px, 17svh, 184px) + var(--hero-content-offset, 0px));
   }
   .hero-actions .pill { width: min(284px, 46%); min-height: 54px; }
+}
+
+@media (min-width: 1920px) and (min-height: 960px) {
+  :root { --hero-height: 1400px; --hero-content-offset: 100px; }
+  .hero-motion { --hero-overlap: max(100svh, var(--hero-height)); }
 }
 
 .about { isolation: isolate; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 29%; align-items: start; gap: 5%; margin-top: calc(184px - var(--hero-overlap, 0px)); padding: clamp(42px, 4.45vw, 64px) clamp(36px, 6.53vw, 94px) clamp(54px, 5.83vw, 84px); border: 1px solid var(--ink); border-radius: 16px; background: #fff6; }

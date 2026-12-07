@@ -189,7 +189,10 @@ const posterWorks = posterCards.map(card => {
     height: image.getAttribute('height'),
   };
 });
-setupHeroTrail(document.querySelector('.hero-scene'));
+setupHeroTrail(document.querySelector('.hero-scene'), [
+  ...campaignWorks.map(({ cover }) => cover),
+  ...posterCards.map(card => card.querySelector('img').getAttribute('src')).filter(src => src.endsWith('-thumb.jpg')),
+]);
 let works = posterWorks;
 let workIndex = 0;
 
