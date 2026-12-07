@@ -88,13 +88,13 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   :root {
     --frame: 1408px;
     --content: 1392px;
-    --hero-height: min(900px, calc(100svh - 70px));
+    --hero-height: min(1080px, 100svh);
   }
   .hero-scene { min-height: var(--hero-height); }
   .hero.content {
-    width: min(1488px, calc(100% - 2 * var(--gutter)));
+    width: min(1568px, calc(100% - 2 * var(--gutter)));
     max-width: none;
-    padding-top: clamp(120px, 14svh, 152px);
+    padding-top: clamp(144px, 17svh, 184px);
   }
   .hero-actions .pill { width: min(284px, 46%); min-height: 54px; }
 }
